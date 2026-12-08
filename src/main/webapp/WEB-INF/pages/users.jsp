@@ -4,15 +4,22 @@
 <t:pageTemplate pageTitle="Users">
 
 <h1> Users </h1>
+    <form method="POST" action="${pageContext.request.contextPath}/Users">
     <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
     <a href="${pageContext.request.contextPath}/AddUser"
        class="btn btn-primary btn-lg">
         Add User
     </a>
+        <button class="btn btn-secondary" type="submit" name="invoice">
+            Invoice
+        </button>
     </c:if>
     <div class="container text-center">
         <c:forEach var = "user" items="${users}">
             <div class="row">
+                <div class="col">
+                    <input type="checkbox" name="userIds" value="${user.id}">
+                </div>
                 <div class="col">
                         ${user.username}
                 </div>
@@ -22,4 +29,12 @@
             </div>
         </c:forEach>
     </div>
+    </form>
+    <c:if test="${not empty invoices}">
+          <h2>Invoices</h2>
+        <c:forEach var="username" items="${invoices}" varStatus="status">
+        ${status.index + 1}. ${username}
+        <br/>
+        </c:forEach>
+    </c:if>
 </t:pageTemplate>
