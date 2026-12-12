@@ -2,7 +2,6 @@ package com.parking.parkinglot.servlets;
 
 import java.io.*;
 
-import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.common.CarPhotoDto;
 import com.parking.parkinglot.ejb.CarsBean;
 import jakarta.inject.Inject;

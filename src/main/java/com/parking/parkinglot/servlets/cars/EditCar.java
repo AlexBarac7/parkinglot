@@ -1,4 +1,4 @@
-package com.parking.parkinglot.servlets;
+package com.parking.parkinglot.servlets.cars;
 
 import java.io.*;
 import java.util.List;
@@ -28,7 +28,7 @@ public class EditCar extends HttpServlet {
         Long carId = Long.parseLong(request.getParameter("id"));
         CarDto car  = carsBean.findById(carId);
         request.setAttribute("car", car);
-        request.getRequestDispatcher("/WEB-INF/pages/editCar.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request, response);
     }
 
     @Override
