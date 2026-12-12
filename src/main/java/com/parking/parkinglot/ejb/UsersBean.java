@@ -68,5 +68,47 @@ public class UsersBean {
                         .getResultList();
         return usernames;
     }
+
+    public UserDto findById(Long userId) {
+        LOG.info("findById");
+
+        User user = entityManager.find(User.class, userId);
+
+        if (user == null) {
+            return null;
+        }
+
+        return new UserDto(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                null
+        );
+    }
+
+    public void updateUser(Long userId, String username,
+                           String email, String password) {
+        LOG.info("updateUser");
+
+        User user = entityManager.find(User.class, userId);
+
+        String oldUsername = user.getUsername();
+
+        user.setUsername(username);
+        user.setEmail(email);
+
+        if (password != null && !password.isEmpty()) {
+            user.setPassword(passwordBean.convertToSha256(password));
+        }
+
+        if (!oldUsername.equals(username)) {
+            entityManager.createQuery(
+                            "UPDATE UserGroup ug SET ug.username = :newUsername " +
+                                    "WHERE ug.username = :oldUsername")
+                    .setParameter("newUsername", username)
+                    .setParameter("oldUsername", oldUsername)
+                    .executeUpdate();
+        }
+    }
 }
 

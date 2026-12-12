@@ -38,6 +38,12 @@ public class CarsBean {
         }
     }
 
+    public Long countCars() {
+        LOG.info("countCars");
+        return entityManager.createQuery("SELECT COUNT(c) FROM Car c", Long.class)
+                .getSingleResult();
+    }
+
     public List<CarDto> copyCarsToDto(List<Car> cars) {
         LOG.info("copyCarsToDto");
         List<CarDto> dtos = new ArrayList<>();
